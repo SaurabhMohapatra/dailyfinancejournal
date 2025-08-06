@@ -1,0 +1,131 @@
+
+Product Requirements Document (PRD)
+
+Project Title: Daily Finance Journal – Dynamic Service & Blog Website
+
+Prepared For: Cursor AI Workspace
+Author: saurabh mohapatra
+Platform: HTML + TailwindCSS + Firebase (no backend code)
+Deployment: Vercel (via GitHub)
+
+---
+
+Overview:
+The goal is to build a dynamic, modern, responsive website for "Daily Finance Journal" using Cursor, designed to showcase financial services and display blog posts dynamically from Firebase Firestore.
+
+Cursor will be used as the main development environment by a non-coder. Firebase will power the backend (data storage, analytics, auth). GitHub will serve as source control and Vercel will handle live deployment.
+
+---
+
+Website Features:
+
+1. Pages Required:
+- index.html – Homepage with hero, services, blog preview
+- about.html – Brand story and mission
+- services.html – Description of services offered
+- blog.html – Dynamically fetches and lists blog posts from Firestore
+- contact.html – Contact information (static for now)
+
+2. Optional Future Pages:
+- blog-post.html – Individual blog page (based on slug)
+- dashboard.html – Admin interface for posting blogs (secured with Firebase Auth)
+
+---
+
+Tech Stack & Tools:
+- Frontend: HTML, Tailwind CSS (utility-first CSS framework)
+- Hosting: Vercel (connected to GitHub repo)
+- Backend: Firebase (Firestore for blog data, Analytics, optional Auth)
+- Cursor: Desktop app for no-code development and AI-generated layout
+
+---
+
+Firebase Setup:
+- Project Name: dailyfinancejournal
+- Analytics: Enabled (US Region)
+- Firestore: Enabled (Region: nam5 - United States)
+- Collection: posts
+- Sample Blog Document Fields:
+  - title: string
+  - content: string
+  - author: string
+  - slug: string
+  - date: timestamp
+- Firebase SDK v12 used via <script type="module"> import
+
+Firebase Config:
+const firebaseConfig = {
+  apiKey: "AIzaSyBSutL5n97LKMi5HPa3r5E7wscke3AisrA",
+  authDomain: "dailyfinancejournal-16eb9.firebaseapp.com",
+  projectId: "dailyfinancejournal-16eb9",
+  storageBucket: "dailyfinancejournal-16eb9.firebasestorage.app",
+  messagingSenderId: "171488530088",
+  appId: "1:171488530088:web:4f9444f38b818430ac3c9d",
+  measurementId: "G-E37Y98JVPV"
+};
+
+---
+
+Actionable Tasks for Cursor:
+
+Phase 1 – Structure & Styling
+- [ ] Create basic file structure: index.html, about.html, services.html, blog.html, contact.html
+- [ ] Set up global header and footer components (optional include via JS or copy-paste)
+- [ ] Apply TailwindCSS for styling: responsive layout, clean design
+
+Phase 2 – Firebase Connection
+- [ ] Add Firebase script tag to blog.html
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+  import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
+
+  const firebaseConfig = { /* config as above */ };
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+</script>
+
+Phase 3 – Blog CMS Integration
+- [ ] Inside blog.html, fetch and display blog posts from the posts collection:
+<div id="blog-container"></div>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+  import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
+
+  const firebaseConfig = { /* same config */ };
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  const querySnapshot = await getDocs(collection(db, "posts"));
+  const blogContainer = document.getElementById("blog-container");
+  querySnapshot.forEach((doc) => {
+    const data = doc.data();
+    const postHTML = `<div class='p-4 border rounded mb-4'>
+      <h2 class='text-xl font-semibold'>${data.title}</h2>
+      <p class='text-sm text-gray-500'>by ${data.author}</p>
+      <p>${data.content.substring(0, 150)}...</p>
+    </div>`;
+    blogContainer.innerHTML += postHTML;
+  });
+</script>
+
+---
+
+Future Enhancements
+- [ ] Admin login using Firebase Auth (Google login)
+- [ ] Upload blogs via protected form (Firestore write)
+- [ ] Create blog-post.html?slug= pages using JS-based routing
+- [ ] Firebase Storage for images (blog cover or profile)
+- [ ] Dark mode toggle
+- [ ] SEO metadata tags per page
+
+---
+
+Deliverables:
+- Live website deployed on Vercel: https://dailyfinancejournal.vercel.app
+- GitHub repo with all files
+- Blog dynamically rendering from Firestore
+- Clean, mobile-responsive UI using TailwindCSS
+
+---
+
+Let me know when to start executing this inside Cursor. I’ll assist with each component, section by section, live.
